@@ -1,0 +1,52 @@
+{
+  "campaign": {
+    "name": "Ian MacCulloch",
+    "office": "Collingwood Council",
+    "theme": "Building Opportunity",
+    "supporting_line": "Using Collingwood’s strengths to build new opportunities."
+  },
+  "colors": {
+    "brand_navy": "#0D2B4D",
+    "opportunity_green": "#6BAA5A",
+    "accent_blue": "#5B9BD5",
+    "warm_grey": "#6E7781",
+    "white": "#FFFFFF",
+    "surface_light": "#F4F7F8",
+    "canvas": "#EEF3F5"
+  },
+  "typography": {
+    "heading_family": "Montserrat",
+    "body_family": "Open Sans",
+    "weights": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    }
+  },
+  "graphic_motif": {
+    "description": "Two simple forward curves: green above blue, representing opportunity, path, shoreline and progress.",
+    "green": "#6BAA5A",
+    "blue": "#5B9BD5"
+  },
+  "messaging": {
+    "logic_chain": [
+      "Clear vision",
+      "Opportunity and investment",
+      "Jobs, housing and amenities",
+      "Broader commercial tax base",
+      "Long-term financial sustainability"
+    ],
+    "values": [
+      "Integrity",
+      "Transparency",
+      "Accountability",
+      "Community Service"
+    ],
+    "principles": [
+      "Fact-based, practical decisions",
+      "Community before politics",
+      "Collingwood’s long-term interests"
+    ]
+  }
+}
