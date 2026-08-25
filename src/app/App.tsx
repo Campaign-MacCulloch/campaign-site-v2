@@ -231,7 +231,7 @@ const priorityModals = [
     ],
     focusAreas: [
       { heading: "Infrastructure That Keeps Pace", desc: "Roads, water, wastewater and other municipal infrastructure need to be planned alongside new development so that our community has the capacity it needs as Collingwood grows." },
-      { heading: "More Housing Choices", desc: "We need to eanble a full range of housing options for young people, families, workers and older residents who want to remain in Collingwood as their needs change." },
+      { heading: "More Housing Choices", desc: "We need to enable a full range of housing options for young people, families, workers and older residents who want to remain in Collingwood as their needs change." },
       { heading: "Transportation and Connectivity", desc: "Growth should support a transportation network that works for drivers, pedestrians and cyclists, with better connections between neighbourhoods, employment areas, recreation and the downtown." },
       { heading: "Complete Neighbourhoods", desc: "New neighbourhoods should be planned as communities, with access to parks, trails, services, recreation and everyday needs." },
       { heading: "Long-Term Planning", desc: "Plan infrastructure and community investments with Collingwood's future in mind, so we are ready for the opportunities and needs that come with growth over the next 10, 20 and 30 years." },
