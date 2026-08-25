@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ian MacCulloch for Collingwood Council">
+  <rect width="64" height="64" rx="14" fill="#0D2B4D"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M11 34 C27 17 37 17 53 34" stroke="#6BAA5A" stroke-width="9"/>
+    <path d="M11 48 C27 31 37 31 53 48" stroke="#5B9BD5" stroke-width="7"/>
+  </g>
+</svg>
