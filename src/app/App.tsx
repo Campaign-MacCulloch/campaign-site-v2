@@ -517,6 +517,62 @@ function GrowthSection() {
 // ─────────────────────────────────────────────
 const posts = [
   {
+    id: 2,
+    date: "August 27, 2026",
+    tag: "Campaign",
+    title: "Priority 1: Planning for Growth",
+    excerpt: "Collingwood is growing. By planning infrastructure, housing, transportation and community amenities together, we can make that growth work for the community we are becoming.",
+    body: `## Three Priorities for Collingwood
+
+## Priority 01 — Plan for Growth
+
+Build for the community we're becoming.
+
+As Collingwood grows, we have an opportunity to plan roads, housing, water, recreation and community infrastructure together — supporting a vibrant, connected and sustainable community.
+
+## Priority 02 — Keep Collingwood Affordable
+
+Make every tax dollar count.
+
+Keep taxes reasonable, spend carefully and grow the commercial tax base so businesses and homeowners share in supporting Collingwood's future.
+
+## Priority 03 — Invest in Our Community
+
+Make careful, strategic investments that shape Collingwood's future.
+
+Move forward with the recreation, trails, public spaces and amenities that make Collingwood a great place to live.
+
+## Today we're going to expand on Priority 01 — Plan for Growth
+
+Collingwood is going to grow. The question is how we ensure that growth strengthens the community we already have while creating new opportunities for the people who will call Collingwood home in the future.
+
+Growth needs to be coordinated with infrastructure, transportation, municipal services and community amenities. Planning ahead gives us the opportunity to shape growth rather than simply respond to it.
+
+## Areas of Focus
+
+## Infrastructure That Keeps Pace
+
+Roads, water, wastewater and other municipal infrastructure need to be planned alongside new development so our community has the capacity it needs as Collingwood grows.
+
+## More Housing Choices
+
+We need to enable a full range of housing options for young people, families, workers and older residents who want to remain in Collingwood as their needs change.
+
+## Transportation and Connectivity
+
+Growth should support a transportation network that works for drivers, pedestrians and cyclists, with better connections between neighbourhoods, employment areas, recreation and downtown.
+
+## Complete Neighbourhoods
+
+New neighbourhoods should be planned as communities, with convenient access to parks, trails, services, recreation and everyday needs.
+
+## Long-Term Planning
+
+Infrastructure and community investments should be planned with Collingwood's future in mind, so we are ready for the opportunities and needs that come with growth over the next 10, 20 and 30 years.
+
+By planning ahead, we can make growth work for Collingwood — building the infrastructure, neighbourhoods and services our community will need while protecting the qualities that make Collingwood a great place to live.`,
+  },
+  {
     id: 1,
     date: "August 6, 2026",
     tag: "Campaign",
@@ -536,32 +592,85 @@ Together we can build new opportunities on the strong foundations Collingwood al
 // ─────────────────────────────────────────────
 
 // ─── 07 Latest News (homepage preview) ───────────────────────────────────────
-function LatestNews() {
-  const preview = posts.slice(0, 3);
+// ─── News post modal ──────────────────────────────────────────────────────────
+function NewsModal({ post, onClose }: { post: typeof posts[0]; onClose: () => void }) {
   return (
-    <section id="updates" className="pt-28 lg:pt-36 pb-20 lg:pb-24 bg-white">
-      <div className="max-w-[1200px] mx-auto px-6">
-        <div className="mb-10">
-          <SectionAccent />
-          <p className="font-[Montserrat] font-700 text-sm tracking-[0.2em] text-[#6BAA5A] uppercase mb-3">From the Campaign</p>
-          <h2 className="font-[Montserrat] font-700 text-[2rem] lg:text-[2.75rem] text-[#081C33]">Latest News</h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {preview.map(post => (
-            <article key={post.id} className="border border-border rounded-2xl overflow-hidden hover:shadow-md transition-shadow flex flex-col bg-[#F4F7F8]">
-              <div className="p-6 flex flex-col gap-3 flex-1">
-                <div className="flex items-center gap-3">
-                  <span className="font-[Montserrat] font-600 text-xs text-white bg-[#6BAA5A] px-2.5 py-0.5 rounded-full">{post.tag}</span>
-                  <span className="font-[Montserrat] font-400 text-xs text-[#6E7781]">{post.date}</span>
-                </div>
-                <h3 className="font-[Montserrat] font-700 text-lg text-[#0D2B4D] leading-snug">{post.title}</h3>
-                <p className="font-[Montserrat] font-400 text-sm text-[#6E7781] leading-relaxed flex-1">{post.excerpt}</p>
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 lg:p-8">
+      <div className="absolute inset-0 bg-black/65 backdrop-blur-sm" onClick={onClose} />
+      <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto flex flex-col">
+        {/* Header */}
+        <div className="sticky top-0 bg-white rounded-t-2xl px-8 pt-8 pb-6 border-b border-border z-10">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-3 mb-3">
+                <span className="font-[Montserrat] font-600 text-xs text-white bg-[#6BAA5A] px-2.5 py-1 rounded-full">{post.tag}</span>
+                <span className="font-[Montserrat] font-400 text-xs text-[#6E7781]">{post.date}</span>
               </div>
-            </article>
-          ))}
+              <h2 className="font-[Montserrat] font-700 text-xl lg:text-2xl text-[#081C33] leading-snug pr-4">{post.title}</h2>
+            </div>
+            <button onClick={onClose}
+              className="flex-shrink-0 w-9 h-9 rounded-full border border-border flex items-center justify-center text-[#6E7781] hover:text-[#0D2B4D] hover:border-[#0D2B4D] transition-colors mt-1">
+              <X size={18} />
+            </button>
+          </div>
+        </div>
+        {/* Body */}
+        <div className="px-8 py-8 flex flex-col gap-4">
+          {post.body.split("\n\n").map((para, i) => {
+            const isHeading = para.startsWith("## ");
+            const text = isHeading ? para.slice(3) : para;
+            return isHeading
+              ? <p key={i} className="font-[Montserrat] font-700 text-lg text-[#0D2B4D] mt-4 mb-1 pl-3 border-l-4 border-[#6BAA5A]">{text}</p>
+              : <p key={i} className="font-[Montserrat] font-400 text-base text-[#263746] leading-relaxed">{para}</p>;
+          })}
+          <div className="flex justify-end pt-4">
+            <button onClick={onClose}
+              className="font-[Montserrat] font-600 text-sm text-white bg-[#6BAA5A] hover:bg-[#5a9549] px-6 py-3 rounded-xl transition-colors">
+              Close
+            </button>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+  );
+}
+
+function LatestNews() {
+  const [openPost, setOpenPost] = useState<typeof posts[0] | null>(null);
+  const preview = posts.slice(0, 3);
+  return (
+    <>
+      {openPost && <NewsModal post={openPost} onClose={() => setOpenPost(null)} />}
+      <section id="updates" className="pt-28 lg:pt-36 pb-20 lg:pb-24 bg-white">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <div className="mb-10">
+            <SectionAccent />
+            <p className="font-[Montserrat] font-700 text-sm tracking-[0.2em] text-[#6BAA5A] uppercase mb-3">From the Campaign</p>
+            <h2 className="font-[Montserrat] font-700 text-[2rem] lg:text-[2.75rem] text-[#081C33]">Latest News</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {preview.map(post => (
+              <article key={post.id}
+                className="group border border-border rounded-2xl overflow-hidden hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex flex-col bg-[#F4F7F8] cursor-pointer"
+                onClick={() => setOpenPost(post)}>
+                <div className="p-6 flex flex-col gap-3 flex-1">
+                  <div className="flex items-center gap-3">
+                    <span className="font-[Montserrat] font-600 text-xs text-white bg-[#6BAA5A] px-2.5 py-0.5 rounded-full">{post.tag}</span>
+                    <span className="font-[Montserrat] font-400 text-xs text-[#6E7781]">{post.date}</span>
+                  </div>
+                  <h3 className="font-[Montserrat] font-700 text-lg text-[#0D2B4D] leading-snug">{post.title}</h3>
+                  <p className="font-[Montserrat] font-400 text-sm text-[#6E7781] leading-relaxed flex-1">{post.excerpt}</p>
+                  <div className="flex items-center gap-1.5 pt-1">
+                    <span className="font-[Montserrat] font-600 text-sm text-[#6BAA5A]">Read more</span>
+                    <ChevronRight size={14} className="text-[#6BAA5A] group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
 
