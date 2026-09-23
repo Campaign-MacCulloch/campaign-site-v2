@@ -1,6 +1,6 @@
 import { useState, Fragment } from "react";
 import { Menu, X, ChevronRight, Mail, ArrowRight, Send } from "lucide-react";
-import IanPhoto from "../imports/Family_Picture.JPG";
+import IanPhoto from "../imports/family_picture.jpg";
 import HeadshotPhoto from "../imports/outdoor_headshot.jpg";
 
 // ─── Brand motif ─────────────────────────────────────────────────────────────
