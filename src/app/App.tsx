@@ -1,6 +1,6 @@
 import { useState, Fragment } from "react";
 import { Menu, X, ChevronRight, Mail, ArrowRight, Send } from "lucide-react";
-import IanPhoto from "../imports/Ian_at_Sunset_Edit1.png";
+import IanPhoto from "../imports/Family_Picture.JPG";
 import HeadshotPhoto from "../imports/outdoor_headshot.jpg";
 
 // ─── Brand motif ─────────────────────────────────────────────────────────────
@@ -114,7 +114,6 @@ function Nav({ onContactOpen }: { onContactOpen: () => void }) {
   const navLinks = [
     { label: "Priorities", href: "#priorities" },
     { label: "About Ian", href: "#about" },
-    { label: "News", href: "#updates" },
   ];
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border shadow-sm">
@@ -181,13 +180,12 @@ function Hero() {
       </div>
       <div className="relative max-w-[1200px] mx-auto px-6 py-20 lg:py-24">
         <div className="grid lg:grid-cols-[7fr_5fr] gap-10 lg:gap-16 items-center">
-          {/* Left — text */}
           <div className="flex flex-col gap-6">
             <p className="font-[Montserrat] font-600 text-sm tracking-[0.2em] text-[#6BAA5A] uppercase">
               Building New Opportunities on Strong Foundations
             </p>
             <h1 className="font-[Montserrat] font-700 text-[2.5rem] lg:text-[3.25rem] text-white leading-[1.1]">
-              Keeping Collingwood affordable, managing growth and investing in the community we want to live in.
+              Managing tax dollars responsibly, planning for growth and investing in the community we want to live in.
             </h1>
             <p className="font-[Montserrat] font-400 text-lg text-white/70 leading-relaxed max-w-xl">
               Collingwood is growing. I believe we can manage that growth while protecting what makes our community special, keeping taxes reasonable and building the facilities and infrastructure residents need.
@@ -201,7 +199,6 @@ function Hero() {
               </a>
             </div>
           </div>
-          {/* Right — headshot */}
           <div className="flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[400px]">
               <div className="rounded-2xl overflow-hidden" style={{ aspectRatio: "5/4" }}>
@@ -283,7 +280,6 @@ function PriorityModal({ modal, onClose }: { modal: typeof priorityModals[0]; on
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 lg:p-8" onKeyDown={handleKey}>
       <div className="absolute inset-0 bg-black/65 backdrop-blur-sm" onClick={onClose} />
       <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto flex flex-col">
-        {/* Header */}
         <div className="sticky top-0 bg-white rounded-t-2xl px-8 pt-8 pb-6 border-b border-border z-10">
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -303,17 +299,12 @@ function PriorityModal({ modal, onClose }: { modal: typeof priorityModals[0]; on
             </button>
           </div>
         </div>
-
-        {/* Body */}
         <div className="px-8 py-8 flex flex-col gap-8">
-          {/* Intro */}
           <div className="space-y-4">
             {modal.intro.map((para, i) => (
               <p key={i} className="font-[Montserrat] font-400 text-base lg:text-lg text-[#263746] leading-relaxed">{para}</p>
             ))}
           </div>
-
-          {/* Focus areas */}
           <div>
             <p className="font-[Montserrat] font-700 text-sm tracking-[0.2em] uppercase mb-5" style={{ color: modal.color }}>
               Areas of Focus
@@ -330,13 +321,9 @@ function PriorityModal({ modal, onClose }: { modal: typeof priorityModals[0]; on
               ))}
             </div>
           </div>
-
-          {/* Closing */}
           <div className="border-l-4 pl-5 py-1" style={{ borderColor: modal.color }}>
             <p className="font-[Montserrat] font-600 text-base text-[#0D2B4D] leading-relaxed">{modal.closing}</p>
           </div>
-
-          {/* Close button */}
           <div className="flex justify-end pt-2 pb-2">
             <button onClick={onClose}
               className="font-[Montserrat] font-600 text-sm text-white px-6 py-3 rounded-xl transition-colors"
@@ -444,7 +431,6 @@ function WhyRunning() {
               More About Ian <ArrowRight size={14} />
             </a>
           </div>
-
           <div className="bg-[#0D2B4D] rounded-2xl p-10 lg:p-12 relative overflow-hidden">
             <div className="absolute -top-4 -right-4 opacity-15">
               <CampaignMotif className="w-56" />
@@ -510,179 +496,7 @@ function GrowthSection() {
   );
 }
 
-// ─────────────────────────────────────────────
-// CAMPAIGN UPDATES — add new posts here
-// Copy a block and paste it at the top of the array.
-// date format: "Month D, YYYY"
-// ─────────────────────────────────────────────
-const posts = [
-  {
-    id: 2,
-    date: "August 27, 2026",
-    tag: "Campaign",
-    title: "Priority 1: Planning for Growth",
-    excerpt: "Collingwood is growing. By planning infrastructure, housing, transportation and community amenities together, we can make that growth work for the community we are becoming.",
-    body: `## Three Priorities for Collingwood
-
-## Priority 01 — Plan for Growth
-
-Build for the community we're becoming.
-
-As Collingwood grows, we have an opportunity to plan roads, housing, water, recreation and community infrastructure together — supporting a vibrant, connected and sustainable community.
-
-## Priority 02 — Keep Collingwood Affordable
-
-Make every tax dollar count.
-
-Keep taxes reasonable, spend carefully and grow the commercial tax base so businesses and homeowners share in supporting Collingwood's future.
-
-## Priority 03 — Invest in Our Community
-
-Make careful, strategic investments that shape Collingwood's future.
-
-Move forward with the recreation, trails, public spaces and amenities that make Collingwood a great place to live.
-
-## Today we're going to expand on Priority 01 — Plan for Growth
-
-Collingwood is going to grow. The question is how we ensure that growth strengthens the community we already have while creating new opportunities for the people who will call Collingwood home in the future.
-
-Growth needs to be coordinated with infrastructure, transportation, municipal services and community amenities. Planning ahead gives us the opportunity to shape growth rather than simply respond to it.
-
-## Areas of Focus
-
-## Infrastructure That Keeps Pace
-
-Roads, water, wastewater and other municipal infrastructure need to be planned alongside new development so our community has the capacity it needs as Collingwood grows.
-
-## More Housing Choices
-
-We need to enable a full range of housing options for young people, families, workers and older residents who want to remain in Collingwood as their needs change.
-
-## Transportation and Connectivity
-
-Growth should support a transportation network that works for drivers, pedestrians and cyclists, with better connections between neighbourhoods, employment areas, recreation and downtown.
-
-## Complete Neighbourhoods
-
-New neighbourhoods should be planned as communities, with convenient access to parks, trails, services, recreation and everyday needs.
-
-## Long-Term Planning
-
-Infrastructure and community investments should be planned with Collingwood's future in mind, so we are ready for the opportunities and needs that come with growth over the next 10, 20 and 30 years.
-
-By planning ahead, we can make growth work for Collingwood — building the infrastructure, neighbourhoods and services our community will need while protecting the qualities that make Collingwood a great place to live.`,
-  },
-  {
-    id: 1,
-    date: "August 6, 2026",
-    tag: "Campaign",
-    title: "Welcome to the Campaign",
-    excerpt: "I'm excited to officially launch my campaign for Collingwood Council. This site is where you'll find updates, my vision for our community, and ways to get involved.",
-    body: `I've lived in Collingwood long enough to appreciate what makes this community exceptional — our people, our waterfront, our historic downtown, and the entrepreneurial spirit that runs through everything we do.
-
-Running for Council is a natural extension of my commitment to this town. I believe Collingwood deserves practical, transparent, fact-based leadership at the council table — and that's exactly what I intend to bring.
-
-Over the coming weeks I'll be sharing more about my vision, attending community events, and listening to residents. I hope you'll follow along, share this site with your neighbours, and sign up for updates below.
-
-Together we can build new opportunities on the strong foundations Collingwood already has.
-
-— Ian`,
-  },
-];
-// ─────────────────────────────────────────────
-
-// ─── 07 Latest News (homepage preview) ───────────────────────────────────────
-// ─── News post modal ──────────────────────────────────────────────────────────
-function NewsModal({ post, onClose }: { post: typeof posts[0]; onClose: () => void }) {
-  return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 lg:p-8">
-      <div className="absolute inset-0 bg-black/65 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto flex flex-col">
-        {/* Header */}
-        <div className="sticky top-0 bg-white rounded-t-2xl px-8 pt-8 pb-6 border-b border-border z-10">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-3 mb-3">
-                <span className="font-[Montserrat] font-600 text-xs text-white bg-[#6BAA5A] px-2.5 py-1 rounded-full">{post.tag}</span>
-                <span className="font-[Montserrat] font-400 text-xs text-[#6E7781]">{post.date}</span>
-              </div>
-              <h2 className="font-[Montserrat] font-700 text-xl lg:text-2xl text-[#081C33] leading-snug pr-4">{post.title}</h2>
-            </div>
-            <button onClick={onClose}
-              className="flex-shrink-0 w-9 h-9 rounded-full border border-border flex items-center justify-center text-[#6E7781] hover:text-[#0D2B4D] hover:border-[#0D2B4D] transition-colors mt-1">
-              <X size={18} />
-            </button>
-          </div>
-        </div>
-        {/* Body */}
-        <div className="px-8 py-8 flex flex-col gap-4">
-          {post.body.split("\n\n").map((para, i) => {
-            const isHeading = para.startsWith("## ");
-            const text = isHeading ? para.slice(3) : para;
-            return isHeading
-              ? <p key={i} className="font-[Montserrat] font-700 text-lg text-[#0D2B4D] mt-4 mb-1 pl-3 border-l-4 border-[#6BAA5A]">{text}</p>
-              : <p key={i} className="font-[Montserrat] font-400 text-base text-[#263746] leading-relaxed">{para}</p>;
-          })}
-          <div className="flex justify-end pt-4">
-            <button onClick={onClose}
-              className="font-[Montserrat] font-600 text-sm text-white bg-[#6BAA5A] hover:bg-[#5a9549] px-6 py-3 rounded-xl transition-colors">
-              Close
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function LatestNews() {
-  const [openPost, setOpenPost] = useState<typeof posts[0] | null>(null);
-  const preview = posts.slice(0, 3);
-  return (
-    <>
-      {openPost && <NewsModal post={openPost} onClose={() => setOpenPost(null)} />}
-      <section id="updates" className="pt-28 lg:pt-36 pb-20 lg:pb-24 bg-white">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <div className="mb-10">
-            <SectionAccent />
-            <p className="font-[Montserrat] font-700 text-sm tracking-[0.2em] text-[#6BAA5A] uppercase mb-3">From the Campaign</p>
-            <h2 className="font-[Montserrat] font-700 text-[2rem] lg:text-[2.75rem] text-[#081C33]">Latest News</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {preview.map(post => (
-              <article key={post.id}
-                className="group border border-border rounded-2xl overflow-hidden hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 flex flex-col bg-[#F4F7F8] cursor-pointer"
-                onClick={() => setOpenPost(post)}>
-                <div className="p-6 flex flex-col gap-3 flex-1">
-                  <div className="flex items-center gap-3">
-                    <span className="font-[Montserrat] font-600 text-xs text-white bg-[#6BAA5A] px-2.5 py-0.5 rounded-full">{post.tag}</span>
-                    <span className="font-[Montserrat] font-400 text-xs text-[#6E7781]">{post.date}</span>
-                  </div>
-                  <h3 className="font-[Montserrat] font-700 text-lg text-[#0D2B4D] leading-snug">{post.title}</h3>
-                  <p className="font-[Montserrat] font-400 text-sm text-[#6E7781] leading-relaxed flex-1">{post.excerpt}</p>
-                  <div className="flex items-center gap-1.5 pt-1">
-                    <span className="font-[Montserrat] font-600 text-sm text-[#6BAA5A]">Read more</span>
-                    <ChevronRight size={14} className="text-[#6BAA5A] group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
-  );
-}
-
-// ─── Mailchimp constants ──────────────────────────────────────────────────────
-const MC_ACTION = "https://canadianboatvalues.us10.list-manage.com/subscribe/post-json";
-const MC_U = "b29d359c5a2a4b133476d8e4e";
-const MC_ID = "7ea6dfa577";
-const MC_FID = "001f44e4f0";
-const MC_HONEYPOT = "b_b29d359c5a2a4b133476d8e4e_7ea6dfa577";
-
-// ─── Detail sections (anchored, accessible via nav) ───────────────────────────
-
+// ─── About ────────────────────────────────────────────────────────────────────
 function About() {
   return (
     <section id="about" className="pt-28 lg:pt-36 pb-24 bg-[#F4F7F8]">
@@ -692,7 +506,6 @@ function About() {
           <p className="font-[Montserrat] font-700 text-sm tracking-[0.2em] text-[#6BAA5A] uppercase">About Ian</p>
         </div>
         <div className="grid lg:grid-cols-[1fr_2fr] gap-12 lg:gap-16 items-start">
-          {/* Photo column */}
           <div className="relative lg:sticky lg:top-28">
             <div className="aspect-[3/4] rounded-2xl overflow-hidden bg-[#EEF3F5]">
               <img src={IanPhoto} alt="Ian MacCulloch at the Collingwood waterfront" className="w-full h-full object-cover object-top" />
@@ -704,7 +517,6 @@ function About() {
               </p>
             </div>
           </div>
-          {/* Text column */}
           <div className="space-y-10">
             <div>
               <h2 className="font-[Montserrat] font-700 text-[2rem] lg:text-[2.5rem] text-[#081C33] leading-tight mb-6">
@@ -751,9 +563,58 @@ function About() {
   );
 }
 
+// ─── Facebook CTA ─────────────────────────────────────────────────────────────
+function FacebookConnect() {
+  return (
+    <section className="pt-28 lg:pt-36 pb-20 lg:pb-24 bg-white">
+      <div className="max-w-[1200px] mx-auto px-6">
+        <div className="grid lg:grid-cols-[7fr_5fr] gap-10 lg:gap-16 items-center">
+          <div>
+            <SectionAccent />
+            <p className="font-[Montserrat] font-700 text-sm tracking-[0.2em] text-[#6BAA5A] uppercase mb-3">Stay in the Loop</p>
+            <h2 className="font-[Montserrat] font-700 text-[2rem] lg:text-[2.75rem] text-[#081C33] leading-tight mb-6">
+              Follow the Campaign on Facebook
+            </h2>
+            <p className="font-[Montserrat] font-400 text-lg text-[#263746] leading-relaxed mb-4">
+              Get the latest campaign updates, news and community conversation directly in your feed. Follow the MacCulloch for Council page to stay connected as the campaign unfolds.
+            </p>
+            <p className="font-[Montserrat] font-400 text-base text-[#6E7781] leading-relaxed mb-8">
+              Facebook is where we share updates most frequently — events, announcements, priorities and more from across the community.
+            </p>
+            <a href="https://www.facebook.com/MacCullochForCouncil/" target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 bg-[#1877F2] hover:bg-[#1565D8] text-white font-[Montserrat] font-600 px-7 py-4 rounded-xl transition-colors text-base">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+              Follow on Facebook
+            </a>
+          </div>
+          <div className="bg-[#0D2B4D] rounded-2xl p-10 relative overflow-hidden flex flex-col gap-6">
+            <div className="absolute -top-4 -right-4 opacity-10">
+              <CampaignMotif className="w-56" />
+            </div>
+            <div className="w-8 h-1 bg-[#6BAA5A] rounded-full" />
+            <p className="font-[Montserrat] font-700 text-xl lg:text-2xl text-white leading-snug">
+              &ldquo;The best way to stay informed about the campaign is to follow along on Facebook — that&apos;s where the conversation is happening.&rdquo;
+            </p>
+            <p className="font-[Montserrat] font-600 text-[#6BAA5A] text-sm">— Ian MacCulloch</p>
+            <a href="https://www.facebook.com/MacCullochForCouncil/" target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border border-white/30 hover:border-white/60 text-white font-[Montserrat] font-600 text-sm px-5 py-2.5 rounded-lg transition-colors w-fit">
+              MacCullochForCouncil <ArrowRight size={14} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
-
-
+// ─── Mailchimp constants ──────────────────────────────────────────────────────
+const MC_ACTION = "https://canadianboatvalues.us10.list-manage.com/subscribe/post-json";
+const MC_U = "b29d359c5a2a4b133476d8e4e";
+const MC_ID = "7ea6dfa577";
+const MC_FID = "001f44e4f0";
+const MC_HONEYPOT = "b_b29d359c5a2a4b133476d8e4e_7ea6dfa577";
 
 const inputCls = "w-full bg-[#F4F7F8] border border-border rounded-xl px-4 py-3 text-[#0D2B4D] font-[Montserrat] font-400 placeholder:text-[#6E7781] focus:outline-none focus:ring-2 focus:ring-[#5B9BD5] focus:border-transparent transition";
 const labelCls = "block font-[Montserrat] font-600 text-sm text-[#0D2B4D] mb-1.5";
@@ -803,8 +664,6 @@ function GetInvolved() {
           <p className="font-[Montserrat] font-700 text-sm tracking-[0.2em] text-[#6BAA5A] uppercase">Get Involved</p>
         </div>
         <div className="grid lg:grid-cols-[3fr_2fr] gap-10 lg:gap-12 items-start">
-
-          {/* Left — Sign Up */}
           <div className="bg-white rounded-2xl p-8 shadow-sm border border-border">
             <div className="mb-6">
               <p className="font-[Montserrat] font-700 text-xs tracking-[0.2em] text-[#6BAA5A] uppercase mb-3">Get Involved</p>
@@ -858,8 +717,6 @@ function GetInvolved() {
               </form>
             )}
           </div>
-
-          {/* Right — Support the Campaign */}
           <div className="bg-[#0D2B4D] rounded-2xl p-8 flex flex-col gap-6">
             <div>
               <p className="font-[Montserrat] font-700 text-xs tracking-[0.2em] text-[#6BAA5A] uppercase mb-3">Support the Campaign</p>
@@ -899,15 +756,13 @@ function GetInvolved() {
               Secure payment processed by Stripe. Donations are subject to municipal election campaign finance rules. The maximum allowable contribution is <span className="text-white/60 font-600">$1,200</span>.
             </p>
           </div>
-
         </div>
       </div>
     </section>
   );
 }
 
-
-// ─── 09 Footer (multi-column) ─────────────────────────────────────────────────
+// ─── Footer ───────────────────────────────────────────────────────────────────
 function Footer({ onContactOpen }: { onContactOpen: () => void }) {
   return (
     <footer className="bg-[#081C33] pt-14 pb-8 border-t border-white/10">
@@ -924,7 +779,7 @@ function Footer({ onContactOpen }: { onContactOpen: () => void }) {
           <div>
             <p className="font-[Montserrat] font-700 text-xs tracking-[0.2em] text-white/40 uppercase mb-4">Quick Links</p>
             <div className="flex flex-col gap-3">
-              {[["Priorities", "#priorities"], ["About Ian", "#about"], ["Latest News", "#updates"]].map(([label, href]) => (
+              {[["Priorities", "#priorities"], ["About Ian", "#about"]].map(([label, href]) => (
                 <a key={label} href={href} className="font-[Montserrat] font-400 text-sm text-white hover:text-[#6BAA5A] transition-colors">{label}</a>
               ))}
             </div>
@@ -960,16 +815,13 @@ export default function App() {
     <div className="min-h-screen font-[Montserrat] font-400">
       {contactOpen && <ContactModal onClose={() => setContactOpen(false)} />}
       <Nav onContactOpen={() => setContactOpen(true)} />
-
-      {/* ── Homepage sections ── */}
       <Hero />
       <Priorities />
       <WhyRunning />
       <GrowthSection />
       <About />
-      <LatestNews />
+      <FacebookConnect />
       <GetInvolved />
-
       <Footer onContactOpen={() => setContactOpen(true)} />
     </div>
   );
